@@ -16,7 +16,13 @@ uv run pytest
 uv run python alpha_lab.py --source market
 ```
 
-Use `--source synthetic` for a deterministic offline run. Research artifacts are written to `results/`.
+Use `--source synthetic` for a deterministic offline run. Research artifacts are written to `results/`; the committed summary is [RESULTS.md](RESULTS.md).
+
+The download window ends on a pinned date so that the numbers quoted in [report.md](report.md) and on the website stay reproducible. Pass `--end` to extend the sample.
+
+## Headline result
+
+Momentum earns the highest Sharpe ratio at 0.48, but its deflated Sharpe ratio is 0.38 and four of the five bootstrap intervals contain zero. The honest conclusion is that this sample cannot separate these signals from luck. See [report.md](report.md).
 
 ## Signal definitions
 
@@ -24,9 +30,19 @@ Use `--source synthetic` for a deterministic offline run. Research artifacts are
 - **Reversal:** negative five-day return.
 - **Low volatility:** negative trailing 63-day volatility.
 - **Combined:** fixed 50/25/25 combination of the normalized signals.
-- **Vol-managed combined:** combined portfolio scaled using lagged market volatility.
+- **Vol-managed combined:** combined portfolio scaled by its own trailing realized volatility toward a 10% annual target.
 
 The fixed combination is deliberate: selecting weights on the full sample would introduce data snooping.
+
+## Validation
+
+Three diagnostics are reported next to every Sharpe ratio, because a Sharpe ratio alone cannot distinguish a real edge from a lucky search.
+
+- **Rank information coefficient:** the Spearman correlation between the signal and the subsequent holding-period return, averaged over rebalances. It measures ranking ability directly rather than through the profit and loss of a handful of positions.
+- **Block-bootstrap interval:** a 95% Sharpe interval from 20-day blocks, preserving short-run dependence.
+- **Deflated Sharpe ratio:** the Bailey and López de Prado correction for having tested five specifications on one sample.
+
+A look-ahead regression test asserts that truncating the return panel leaves every result produced before the cut unchanged.
 
 ## Data warning
 
