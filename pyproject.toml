@@ -1,0 +1,18 @@
+[project]
+name = "equity-alpha-lab"
+version = "0.1.0"
+description = "Cross-sectional momentum, reversal, and volatility research with realistic validation."
+requires-python = ">=3.11"
+dependencies = [
+  "matplotlib>=3.9",
+  "numpy>=2.0",
+  "pandas>=2.2",
+  "yfinance>=0.2.54",
+]
+
+[dependency-groups]
+dev = ["pytest>=8.3"]
+
+[tool.pytest.ini_options]
+addopts = "-q"
+python_files = ["test_*.py"]
